@@ -1,0 +1,23 @@
+{
+  "name": "dfsc-wallpaper-pilot",
+  "version": "0.3.3",
+  "private": true,
+  "type": "module",
+  "description": "Wallpaper Engine Pilot plugin for DFSC using the official appearance.background.apply capability.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/stage.mjs",
+    "test": "node --test test/cache.test.mjs test/library.test.mjs test/properties.test.mjs",
+    "check": "node --check src/cache.mjs && node --check src/compress.mjs && node --check src/library.mjs && node --check src/local-files.mjs && node --check src/properties.mjs && node --check src/steam.mjs && node --check src/stellar-preview.mjs && node --check src/webui.mjs && node --check src/pilot-bridge.js && node --check scripts/stage.mjs && node --check scripts/fingerprint.mjs",
+    "verify": "npm run build && node scripts/verify.mjs",
+    "verify:ui": "npm run build && node scripts/verify-ui.mjs",
+    "verify:compression": "npm run build && node scripts/verify-compression.mjs",
+    "verify:cancel": "npm run build && node scripts/verify-cancel.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}

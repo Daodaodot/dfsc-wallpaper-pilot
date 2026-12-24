@@ -1,0 +1,20 @@
+.back, .controls {
+  position: fixed; z-index: 1; border: 1px solid #607169; border-radius: 6px; color: #f0f4f1;
+  background: #17211de8; font: 13px/1.4 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+.back {
+  display: inline-flex; align-items: center; gap: 6px;
+  inset: 12px auto auto 12px; padding: 7px 10px; text-decoration: none;
+}
+.back img { width: 16px; height: 16px; filter: invert(1); }
+.back:hover { background: #2b3b32; }
+.back:focus-visible, .controls input:focus-visible { outline: 2px solid #c1e3cd; outline-offset: 3px; }
+.controls {
+  inset: auto 12px 12px auto; width: min(340px, calc(100% - 24px)); padding: 11px 14px;
+}
+#properties { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
+#properties label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 7px; }
+#properties input { margin: 0; accent-color: #b6e1c2; }
+#properties input[type=range] { flex: 1 0 100%; min-width: 0; }
+#properties input[type=checkbox] { width: 17px; height: 17px; }
+#scene-status { margin: 0; }
