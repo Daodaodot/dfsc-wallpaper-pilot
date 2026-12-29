@@ -65,6 +65,7 @@ try {
   assert.equal((await call('/api/cached')).status, 204);
   const catalog = await (await call('/api/catalog')).json();
   assert.ok(catalog.items.length > 0, 'Steam catalog is empty');
+  assert.ok(catalog.items.every(item => item.background || item.stellar), 'Catalog contains an inapplicable entry');
   const cached = await (await call('/api/cached')).json();
   assert.equal(cached.items.length, catalog.items.length);
   const previewItem = catalog.items.find(item => item.preview);

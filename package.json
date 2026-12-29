@@ -1,6 +1,6 @@
 {
   "name": "dfsc-wallpaper-pilot",
-  "version": "0.3.3",
+  "version": "0.3.6",
   "private": true,
   "type": "module",
   "description": "Wallpaper Engine Pilot plugin for DFSC using the official appearance.background.apply capability.",

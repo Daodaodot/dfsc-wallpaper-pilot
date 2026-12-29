@@ -71,6 +71,7 @@ try {
   const count = await page.locator('#results .wallpaper').count();
   assert.ok(count > 0);
   const catalog = await page.evaluate(() => window.dfscFrontend.wallpaperPilot('catalog'));
+  assert.ok(catalog.items.every(item => item.background || item.stellar), 'UI catalog contains an inapplicable entry');
   const oversizedItem = catalog.items.find(item => item.background === 'video'
     && item.backgroundBytes > (item.backgroundLimit ?? 256 * 1024 * 1024));
   assert.ok(oversizedItem, 'No oversized MP4 fixture in the real library');
@@ -80,8 +81,8 @@ try {
   await oversizedApply.waitFor({ state: 'visible' });
   await page.waitForFunction(() => !document.querySelector('#scan').disabled);
   assert.ok(await oversizedApply.isEnabled(), 'Oversized MP4 must offer compression');
-  assert.match(await oversizedApply.textContent(), /Compress & apply MP4|压缩并应用 MP4/);
-  assert.match(await page.locator('#selection-status').textContent(), /temporary compressed copy|临时文件/);
+  assert.match(await oversizedApply.textContent(), /Apply MP4|应用 MP4/);
+  assert.match(await page.locator('#selection-status').textContent(), /cached compressed copy|压缩缓存/);
 
   const jobId = '55555555-5555-4555-8555-555555555555';
   const steps = [

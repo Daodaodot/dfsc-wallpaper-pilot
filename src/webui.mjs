@@ -73,7 +73,8 @@ let library, catalog, scan, busy = false, offer, previews = 0, stopping = false,
 const jobs = new Map();
 const view = value => value && ({
   status: value.status, truncated: value.truncated, unreadableRoots: value.unreadableRoots,
-  items: value.items.map(item => ({
+  items: value.items.filter(item => item.background
+    || item.source === 'local' && item.kind === 'web' && value.matchesManifest(item.id, stellarManifest)).map(item => ({
     id: item.id, title: item.title, source: item.source, kind: item.kind,
     preview: Boolean(item.background && item.background.mode !== 'video' || item.preview && item.preview.mime !== 'image/webp'),
     background: item.background?.mode ?? null,

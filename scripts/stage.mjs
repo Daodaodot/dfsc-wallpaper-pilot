@@ -109,10 +109,9 @@ patch(`  apply.hidden = !selected?.background;
   apply.textContent = selected?.background === 'video' ? t('Apply MP4', '\\u5e94\\u7528 MP4')`, `  const needsCompression = oversized(selected);
   apply.hidden = !selected?.background;
   apply.disabled = pending || reading || status.compatible === false || (selected?.background !== 'video' && image.hidden);
-  apply.textContent = needsCompression ? t('Compress & apply MP4', '\\u538b\\u7f29\\u5e76\\u5e94\\u7528 MP4')
-    : selected?.background === 'video' ? t('Apply MP4', '\\u5e94\\u7528 MP4')`);
+  apply.textContent = selected?.background === 'video' ? t('Apply MP4', '\\u5e94\\u7528 MP4')`);
 patch(`  $('selection-status').textContent = status.activeId && status.compatible === false`, `  $('selection-status').textContent = needsCompression
-    ? t(\`This MP4 is \${formatBytes(selected.backgroundBytes)}. A temporary compressed copy will be created to fit 256 MiB.\`, \`\\u6b64 MP4 \\u4e3a \${formatBytes(selected.backgroundBytes)}\\uff0c\\u5c06\\u5148\\u538b\\u7f29\\u4e3a\\u9650\\u5236\\u5185\\u7684\\u4e34\\u65f6\\u6587\\u4ef6\\u3002\`)
+    ? t(\`This MP4 is \${formatBytes(selected.backgroundBytes)}. A cached compressed copy will be reused when available; otherwise a temporary copy will be created to fit 256 MiB.\`, \`\\u6b64 MP4 \\u4e3a \${formatBytes(selected.backgroundBytes)}\\u3002\\u5c06\\u4f18\\u5148\\u590d\\u7528\\u538b\\u7f29\\u7f13\\u5b58\\uff1b\\u672a\\u547d\\u4e2d\\u65f6\\u4f1a\\u5148\\u538b\\u7f29\\u4e3a\\u9650\\u5236\\u5185\\u7684\\u4e34\\u65f6\\u6587\\u4ef6\\u3002\`)
     : status.activeId && status.compatible === false`);
 patch(`: item.stellar ? t('Live', '\\u52a8\\u6001') : item.background === 'video' ? 'MP4'`, `: item.stellar ? t('Live', '\\u52a8\\u6001') : item.background === 'video' ? oversized(item) ? t('MP4 >256 MiB', 'MP4 >256 MiB') : 'MP4'`);
 patch(`  const mode = item?.background === 'video' ? item.preview ? t('MP4 / Thumbnail', 'MP4 / \\u7f29\\u7565\\u56fe') : 'MP4'`, `  const mode = item?.background === 'video'
