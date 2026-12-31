@@ -1,90 +1,59 @@
 # Wallpaper Engine Pilot
 
-Wallpaper Engine Pilot 是一个 DFSC 插件，保留旧版 Wallpaper Engine Pilot 的壁纸库和 Stellar 预览界面，通过正式权限 `appearance.background.apply` 应用背景。
+DFSC 的本地 Wallpaper Engine 画廊。扫描 Steam 库，预览图片、MP4 和星辰巡航，通过正式权限 `appearance.background.apply` 申请应用或恢复背景。不会替换 Windows 桌面壁纸。
 
-当前版本：**0.3.6**
+**0.3.7 投稿准备版**：[插件使用说明](plugins/dfsc-wallpaper-pilot/README.md) · [English](plugins/dfsc-wallpaper-pilot/README.en.md) · [更新记录](CHANGELOG.md) · [许可与素材归属](NOTICE.md)
 
-## 功能
+## 安装与试用
 
-- 扫描本机 Steam Wallpaper Engine 库，支持创意工坊和本地项目。
-- 应用 PNG/JPEG 封面和不超过 256 MiB 的 MP4。
-- 对 256 MiB 到 1 GiB 的 MP4 提供显式应用流程，优先复用压缩缓存。
-- FFmpeg 保持 4K60、CRF 22、音频原样复制，显示真实进度、阶段和完成体积。
-- 压缩结果按源文件路径、大小、修改时间和参数版本持久缓存，最多 8 个文件、2 GiB。
-- 仅请求 `appearance.background.apply`，不修改宿主、Steam 文件或 Windows 桌面壁纸。
-- 扫描列表只显示可应用的图片、MP4、静态封面和固定 Stellar 预览；其余不兼容条目会被过滤。
+需要 Windows、DFSC `>=2.0.0-preview.3 <2.0.0`、Steam 和本机 Wallpaper Engine 项目。扫描不需要启动 Wallpaper Engine。只有超过 256 MiB 的 MP4 在缓存未命中时才需要另装含 libx264 的 FFmpeg 和 ffprobe。无需给插件配置模型账号。
 
-## 仓库结构
+1. 在 DFSC「插件 → 市场来源」添加**仓库根目录**（含 `.step-plugin/marketplace.json`），不是 `plugins` 或单个插件目录。本地市场名为 `wallpaper-pilot-local`。
+2. 已安装 **Wallpaper Engine Pilot** 时不要重复添加同名市场。先恢复背景，核对原来源；要改用本仓库，关联本地来源目录到仓库根，更新市场并检查插件更新。不要先卸载，原地升级才能保留同一安装实例的参数。
+3. 首次使用在「发现」安装，从详情或右栏打开工作台。点「扫描壁纸库」，选择图片或 MP4 并应用。核对宿主确认框里的标题和格式。调整外观后，恢复原背景，再次应用同一素材，核对亮度和缩放是否恢复。
 
-```text
-src/                  插件后端、Steam 扫描、压缩、缓存和前端兼容桥
-scripts/              构建、fingerprint、smoke 和验收脚本
-test/                 缓存、Steam 扫描和属性单元测试
-vendor/legacy-frontend 旧版 pilot 前端原始资源
-vendor/licenses        Lucide 和 Three.js 许可
-docs/                  插件说明和架构备注
-marketplace/           构建生成的本地市场，已加入 .gitignore
-```
+`release/dfsc-wallpaper-pilot-0.3.7.zip` 是单插件便携交付包，解压后不含市场清单。它不表示 DFSC 支持直接导入 ZIP，也不是社区投稿入口。
 
-## 构建
+## 目录与发布方式
 
-需要 Node.js 20 或更高版本。构建和单元测试不需要安装第三方包。
+| 路径 | 用途 |
+| --- | --- |
+| `plugins/dfsc-wallpaper-pilot/` | 随源码交付的可安装资源，社区登记的 `source.path` |
+| `.step-plugin/marketplace.json` | 本仓库的本地市场清单 |
+| `src/` | 托管 WebUI、Steam 扫描、压缩缓存和前端桥 |
+| `vendor/legacy-frontend/`、`vendor/licenses/` | 原始前端、美术和第三方许可 |
+| `vendor/pilot-icon.svg`、`vendor/pilot-icon.png` | 「落日山海」图标源稿（内嵌山景，窗口和齿轮可编辑）与构建输入，仅 512×512 PNG 随插件打包为 `icon.png` |
+| `scripts/`、`test/` | 构建、打包、校验和隔离验收 |
+| `docs/` | 投稿说明、验证记录和中英文插件文档源文件 |
+| `release/`、`.verify/`、`marketplace/` | 本地产物或旧输出，不进入 Git 或插件包 |
 
-```powershell
-npm run build
-npm test
+插件背景本身是临时的，服务停止或 DFSC 退出后撤销。宿主按安装实例和素材内容单独保存外观编辑；插件的压缩缓存仅限同一托管 profile，不能保证跨重装复用。详见[随包说明](docs/plugin-readme.md)。
+
+## 开发与校验
+
+使用 Node.js 20+。构建和单元测试不需要安装依赖，不打入 `node_modules`、日常配置、壁纸、缓存或验收数据。
+
+```sh
+npm run build           # 由 src、vendor 和文档重新生成 plugins/dfsc-wallpaper-pilot
 npm run check
+npm test
+npm run verify:package  # 在临时目录重建并逐文件比较，不覆盖已有发行目录
 ```
 
-默认输出到：
+`npm run build -- --out <目录>` 可生成原有的独立市场布局 `<目录>/dfsc-wallpaper-pilot`，用于已有本地来源。请只指向本插件管理的构建目录。
 
-```text
-marketplace/dfsc-wallpaper-pilot
+生成 ZIP 需要 Python 3 标准库。已有同名归档时不会覆盖。
+
+```sh
+npm run package         # 先通过 verify:package，再创建并重新读取 release/ 下的 ZIP
 ```
 
-也可以指定其他输出目录：
+## 验收与投稿
 
-```powershell
-npm run build -- --out "D:\path\to\marketplace"
-```
+`verify`、`verify:cancel`、`verify:ui` 和 `verify:compression` 需要真实的本地 Wallpaper Engine 库。后两者分别还需要 Playwright 和 FFmpeg。UI 验收可用 `PLAYWRIGHT_MODULE` 指定已安装模块；真实压缩会运行数分钟。插件包使用 `WALLPAPER_PILOT_ROOT` 覆盖时，`verify` 的版本检查仍以本仓库 `package.json` 为准。
 
-## 安装到 DFSC
+`verify:dfsc` 只在 Windows 上使用匹配版本的 DFSC 后台验收启动器、临时配置和临时本地市场，不接管日常窗口。它先执行 `verify:package`，将安装回执和实际安装文件绑定到已核验的仓库候选包指纹。若设置了 `WALLPAPER_PILOT_ROOT`，该变量只能指向同一候选目录，不能替换为另一份插件。
 
-1. 在 DFSC 插件中心添加本地市场目录，选择 `marketplace`。
-2. 安装 **Wallpaper Engine Pilot**。
-3. 打开插件工作台，扫描壁纸库，选择壁纸并应用。
-4. 应用超过 256 MiB 的 MP4 时，插件会优先复用压缩缓存，未命中时才压缩到宿主限制内。
+先关闭冲突工作台，确保 `47662` 空闲。需要 `DFSC_VERIFY_EXE`（打包的宿主程序）、`DFSC_DESKTOP_ROOT`（含 Playwright、Electron、`@electron/asar` 和 `semver` 的 Desktop 目录），可选 `DFSC_VERIFY_SCRIPTS`（官方 `scripts/` 目录，默认取前者下的同名目录）。若工具单独导出，按官方依赖结构放置模块或设置 `NODE_PATH`。
 
-插件背景本身仍是临时能力：关闭插件背景、替换插件或退出 DFSC 后会被撤销。外观参数的保存取决于宿主版本：
-
-- DFSC `2.0.0-preview.3` 及以上会按插件安装实例和素材内容记住亮度、缩放、位置等调整，再次应用同一素材时自动恢复。
-- 较早宿主只会在当前活跃背景的内存中保留调整，关闭后不会恢复。
-- 重新编码或替换素材会生成新的内容键；清除插件权限中的背景偏好会忘记该安装实例的调整。
-
-## 宿主兼容性
-
-- `appearance.background.apply` 来自上游 PR #322。
-- MP4 正文透明修复来自 PR #329。
-- 插件壁纸外观偏好持久化来自 PR #333。
-- 当前 daily `2.0.0-preview.3` 已包含以上修复。
-
-## 验收
-
-```powershell
-npm run verify
-npm run verify:cancel
-npm run verify:ui
-npm run verify:compression
-```
-
-说明：
-
-- `verify` 需要本机存在可扫描的 Steam Wallpaper Engine 库。
-- `verify:ui` 需要 Playwright，可运行 `npm install` 后执行。
-- 本机已有其他 Playwright 安装时，可以设置 `PLAYWRIGHT_MODULE` 指向其模块路径。
-- `verify:compression` 需要真实 MP4、FFmpeg 和 ffprobe，完整压缩可能需要数分钟。
-- 验收产物写入 `.verify/`，不会进入 Git。
-
-## 许可
-
-项目代码采用 MIT，见 `LICENSE`。旧版前端和第三方资源许可见 `vendor/licenses/` 与 `NOTICE.md`。
+`npm run verify:dfsc -- --previous <旧版插件目录>` 验证原地升级和参数保留；加 `--compress` 会用真实 FFmpeg 处理大 MP4，并在同一临时实例中再次应用以验证缓存。完整命令、已测范围见[验证记录](docs/VERIFICATION.md)。登记、固定提交和投稿步骤见[社区投稿说明](docs/SUBMISSION.md)。本地检查不代表社区审核或远端 CI 已通过。

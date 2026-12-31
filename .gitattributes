@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Preserve the reviewed license bytes in the source and package fingerprints.
+vendor/licenses/DFSC-LICENSE.txt -text
+plugins/dfsc-wallpaper-pilot/licenses/DFSC-LICENSE.txt -text
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.zip binary

@@ -1,0 +1,10 @@
+{
+  "name": "wallpaper-pilot-local",
+  "plugins": [
+    {
+      "name": "dfsc-wallpaper-pilot",
+      "source": "./plugins/dfsc-wallpaper-pilot",
+      "description": "Browse a local Wallpaper Engine library, preview covers and Stellar Cruise, and apply images or MP4s to DFSC. Optional FFmpeg compression for MP4s over 256 MiB."
+    }
+  ]
+}

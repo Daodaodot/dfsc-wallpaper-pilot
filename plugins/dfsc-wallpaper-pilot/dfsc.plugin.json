@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "authors": [
+    {
+      "name": "Wallpaper Engine Pilot contributors"
+    },
+    {
+      "name": "Desktop for Step Code contributors"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "Daodaodot"
+    }
+  ],
+  "license": "MIT (code); ISC/MIT (Lucide); MIT (Three.js); artwork and marks excluded",
+  "categories": [
+    "themes",
+    "audio-video"
+  ],
+  "keywords": [
+    "Wallpaper Engine",
+    "壁纸",
+    "视频背景",
+    "Steam",
+    "MP4"
+  ],
+  "documentation": {
+    "readme": "README.md",
+    "changelog": "CHANGELOG.md"
+  },
+  "locales": {
+    "en": {
+      "documentation": {
+        "readme": "README.en.md"
+      }
+    }
+  },
+  "requirements": {
+    "dfsc": ">=2.0.0-preview.3 <2.0.0",
+    "external": [
+      {
+        "name": "Steam + Wallpaper Engine (Windows)",
+        "optional": false,
+        "description": "A readable local Steam library with Wallpaper Engine Workshop or editor projects. The editor need not be running.",
+        "url": "https://store.steampowered.com/app/431960/Wallpaper_Engine/"
+      },
+      {
+        "name": "FFmpeg + ffprobe (libx264)",
+        "optional": true,
+        "description": "MP4s over 256 MiB need both ffmpeg and ffprobe on PATH on a cache miss. Install separately. Not bundled.",
+        "url": "https://ffmpeg.org/download.html"
+      }
+    ]
+  },
+  "webui": {
+    "port": 47662,
+    "path": "/",
+    "guide": "README.md",
+    "auth": "local-ticket-v1",
+    "managedEntry": "dist/wallpaper-webui.mjs",
+    "host": {
+      "version": 1,
+      "permissions": [
+        "appearance.background.apply"
+      ]
+    }
+  }
+}

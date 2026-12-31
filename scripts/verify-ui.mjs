@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHmac, randomBytes } from 'node:crypto';
 import { fork } from 'node:child_process';
-import { mkdir, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -9,12 +9,14 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const repo = fileURLToPath(new URL('../', import.meta.url));
-const root = process.env.WALLPAPER_PILOT_ROOT ?? join(repo, 'marketplace', 'dfsc-wallpaper-pilot');
+const root = process.env.WALLPAPER_PILOT_ROOT ?? join(repo, 'plugins', 'dfsc-wallpaper-pilot');
 const entry = join(root, 'dist', 'wallpaper-webui.mjs');
-const offers = join(repo, '.verify', 'ui-offers');
-const screenshot = join(repo, '.verify', 'pilot-gallery.png');
-const progressScreenshot = join(repo, '.verify', 'pilot-progress.png');
-const narrowScreenshot = join(repo, '.verify', 'pilot-narrow.png');
+await mkdir(join(repo, '.verify'), { recursive: true });
+const output = await mkdtemp(join(repo, '.verify', 'ui-'));
+const offers = join(output, 'ui-offers');
+const screenshot = join(output, 'pilot-gallery.png');
+const progressScreenshot = join(output, 'pilot-progress.png');
+const narrowScreenshot = join(output, 'pilot-narrow.png');
 const port = 47663;
 const key = randomBytes(32).toString('base64url');
 const instance = '22222222-2222-4222-8222-222222222222';
@@ -170,10 +172,9 @@ try {
       id: frame.id,
       src: frame.src,
       ready: frame.contentDocument?.readyState,
-      text: frame.contentDocument?.body?.innerText?.slice(0, 160),
     })),
   }));
-  console.log(JSON.stringify({ frameInfo, errors }, null, 2));
+  assert.equal(frameInfo.frames.find(item => item.id === 'pilot-stellar-frame')?.ready, 'complete');
   const frame = page.frameLocator('#pilot-stellar-frame');
   await frame.locator('#scene-status').waitFor({ state: 'attached' });
   await frame.locator('canvas').waitFor({ state: 'attached' });

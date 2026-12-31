@@ -1,0 +1,12 @@
+{
+  "id": "dfsc-wallpaper-pilot",
+  "name": "Wallpaper Engine Pilot",
+  "description": "Browse a local Wallpaper Engine library, preview covers and Stellar Cruise, and apply images or MP4s to DFSC. Optional FFmpeg compression for MP4s over 256 MiB.",
+  "repository": "https://github.com/Daodaodot/dfsc-wallpaper-pilot",
+  "icon": "icon.png",
+  "version": "0.3.7",
+  "skills": [],
+  "commands": [],
+  "agents": [],
+  "mcpServers": {}
+}

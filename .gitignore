@@ -1,6 +1,11 @@
 node_modules/
+/.pilot-stage-*/
+/plugins/.pilot-stage-*/
 marketplace/
 .verify/
+/release/
+__pycache__/
+*.pyc
 *.log
 .DS_Store
 Thumbs.db

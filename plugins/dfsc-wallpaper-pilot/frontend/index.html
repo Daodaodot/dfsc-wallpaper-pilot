@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallpaper Engine</title>
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="pilot-overlay.css">
+  <link rel="stylesheet" href="pilot-feedback.css">
+  <script src="pilot-bridge.js"></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div><h1>Wallpaper Engine</h1><p id="count"></p></div>
+    <button id="scan" type="button" disabled><img src="icons/refresh.svg" alt=""><span>Scan library</span></button>
+  </header>
+  <div class="feedback" role="status" id="feedback"></div>
+  <div class="progress" id="progress" hidden>
+    <div class="progress-head"><span id="progress-label" aria-live="polite"></span><span id="progress-value"></span></div>
+    <div class="progress-track" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+  </div>
+  <main class="layout">
+    <section class="detail" aria-labelledby="selected-title">
+      <div class="preview">
+        <img id="image" alt="" hidden>
+        <div id="placeholder"><img src="icons/image.svg" alt=""><span>No wallpaper selected</span></div>
+      </div>
+      <h2 id="selected-title">Preview</h2>
+      <p id="selected-meta"></p>
+      <div class="actions">
+        <button id="apply" class="primary" type="button" hidden>Apply static cover</button>
+        <a id="live" class="button" hidden><img src="icons/play.svg" alt=""><span>Live preview</span></a>
+        <button id="restore" type="button" hidden><img src="icons/restore.svg" alt=""><span>Restore prior background</span></button>
+      </div>
+      <p id="selection-status" role="status"></p>
+    </section>
+    <section class="library" id="library" aria-label="Wallpaper library">
+      <div class="filters">
+        <input id="query" type="search" placeholder="Search wallpapers" aria-label="Search wallpapers" disabled>
+        <select id="filter" aria-label="Library filter" disabled>
+          <option value="all">All wallpapers</option>
+          <option value="local">Local projects</option>
+          <option value="workshop">Workshop</option>
+          <option value="video">MP4 backgrounds</option>
+          <option value="static">Static covers</option>
+        </select>
+      </div>
+      <ol id="results"></ol>
+      <nav id="pages" aria-label="Library pages" hidden>
+        <button id="previous" type="button" aria-label="Previous page" title="Previous page"><img src="icons/left.svg" alt=""></button>
+        <output id="page"></output>
+        <button id="next" type="button" aria-label="Next page" title="Next page"><img src="icons/right.svg" alt=""></button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

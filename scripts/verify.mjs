@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { packageFingerprint } from './fingerprint.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
-const root = process.env.WALLPAPER_PILOT_ROOT ?? join(repo, 'marketplace', 'dfsc-wallpaper-pilot');
+const root = process.env.WALLPAPER_PILOT_ROOT ?? join(repo, 'plugins', 'dfsc-wallpaper-pilot');
 const entry = join(root, 'dist', 'wallpaper-webui.mjs');
 const offers = join(repo, '.verify', 'offers');
 const port = 47664;
@@ -21,8 +21,12 @@ const manifest = JSON.parse(await readFile(join(root, 'step.plugin.json'), 'utf8
 const presentation = JSON.parse(await readFile(join(root, 'dfsc.plugin.json'), 'utf8'));
 assert.equal(manifest.id, 'dfsc-wallpaper-pilot');
 assert.equal(manifest.name, 'Wallpaper Engine Pilot');
+assert.equal(manifest.version, JSON.parse(await readFile(join(repo, 'package.json'), 'utf8')).version);
+assert.equal(manifest.repository, 'https://github.com/Daodaodot/dfsc-wallpaper-pilot');
 assert.equal(presentation.schemaVersion, 1);
 assert.ok(presentation.categories.includes('themes'));
+assert.ok(presentation.authors.length && presentation.maintainers.length && presentation.license);
+assert.ok(presentation.requirements.dfsc);
 assert.equal(presentation.webui.managedEntry, 'dist/wallpaper-webui.mjs');
 assert.equal(presentation.webui.auth, 'local-ticket-v1');
 assert.deepEqual(presentation.webui.host.permissions, ['appearance.background.apply']);

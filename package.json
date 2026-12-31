@@ -1,17 +1,21 @@
 {
   "name": "dfsc-wallpaper-pilot",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "private": true,
   "type": "module",
-  "description": "Wallpaper Engine Pilot plugin for DFSC using the official appearance.background.apply capability.",
+  "description": "Browse a local Wallpaper Engine library, preview covers and Stellar Cruise, and apply images or MP4s to DFSC. Optional FFmpeg compression for MP4s over 256 MiB.",
+  "repository": "https://github.com/Daodaodot/dfsc-wallpaper-pilot",
   "license": "MIT",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "build": "node scripts/stage.mjs",
-    "test": "node --test test/cache.test.mjs test/library.test.mjs test/properties.test.mjs",
-    "check": "node --check src/cache.mjs && node --check src/compress.mjs && node --check src/library.mjs && node --check src/local-files.mjs && node --check src/properties.mjs && node --check src/steam.mjs && node --check src/stellar-preview.mjs && node --check src/webui.mjs && node --check src/pilot-bridge.js && node --check scripts/stage.mjs && node --check scripts/fingerprint.mjs",
+    "test": "node --test test/cache.test.mjs test/library.test.mjs test/properties.test.mjs test/release.test.mjs",
+    "check": "node --check src/cache.mjs && node --check src/compress.mjs && node --check src/library.mjs && node --check src/local-files.mjs && node --check src/properties.mjs && node --check src/steam.mjs && node --check src/stellar-preview.mjs && node --check src/webui.mjs && node --check src/pilot-bridge.js && node --check scripts/stage.mjs && node --check scripts/fingerprint.mjs && node --check scripts/verify-package.mjs && node --check scripts/verify-dfsc.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "package": "node scripts/verify-package.mjs --zip",
+    "verify:dfsc": "node scripts/verify-dfsc.mjs",
     "verify": "npm run build && node scripts/verify.mjs",
     "verify:ui": "npm run build && node scripts/verify-ui.mjs",
     "verify:compression": "npm run build && node scripts/verify-compression.mjs",

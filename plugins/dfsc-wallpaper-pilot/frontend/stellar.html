@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stellar Cruise</title>
+  <link rel="stylesheet" href="wallpaper.css">
+  <link rel="stylesheet" href="stellar.css">
+</head>
+<body>
+  <main class="stage" aria-label="Stellar Cruise">
+    <picture class="fallback">
+      <source media="(orientation: portrait)" srcset="assets/fallback-portrait.jpg">
+      <img src="assets/fallback.jpg" alt="">
+    </picture>
+    <canvas class="universe" aria-hidden="true"></canvas>
+    <header class="brand" aria-hidden="true"><img src="assets/brand.svg" width="25" height="25" alt=""><span>Desktop for Step Code</span></header>
+    <div class="title-group" aria-hidden="true"><h1><span class="title-time">&#26102;&#31354;&#27969;&#36716;</span><span class="title-space">&#26143;&#36784;&#24033;&#33322;</span></h1></div>
+  </main>
+  <a class="back" href="index.html"><img src="icons/left.svg" alt=""><span>Wallpaper library</span></a>
+  <section class="controls" aria-label="Live preview">
+    <p id="scene-status" role="status">Loading Stellar Cruise&#8230;</p>
+    <fieldset id="properties" disabled hidden></fieldset>
+  </section>
+  <p class="status" hidden></p>
+  <script src="assets/dragon-points.js"></script>
+  <script src="wallpaper.js"></script>
+  <script src="pilot-bridge.js"></script>
+  <script src="stellar.js"></script>
+</body>
+</html>

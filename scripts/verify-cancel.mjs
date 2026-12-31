@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
-const root = process.env.WALLPAPER_PILOT_ROOT ?? join(repo, 'marketplace', 'dfsc-wallpaper-pilot');
+const root = process.env.WALLPAPER_PILOT_ROOT ?? join(repo, 'plugins', 'dfsc-wallpaper-pilot');
 const entry = join(root, 'dist', 'wallpaper-webui.mjs');
 const offers = join(repo, '.verify', 'cancel-offers');
 const port = 47666;
